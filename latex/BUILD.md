@@ -1,6 +1,6 @@
 # LaTeX CV — Build Instructions
 
-The CV is compiled from `.tex` source files using XeLaTeX. The template (`yaac-another-awesome-cv.cls`) and fonts (Source Sans Pro) are included in this repo.
+The CV is compiled from `.tex` source files. Prefer `tectonic` when available; use LuaLaTeX as the fallback. The template (`yaac-another-awesome-cv.cls`) and fonts (Source Sans Pro) are included in this repo.
 
 ---
 
@@ -9,10 +9,10 @@ The CV is compiled from `.tex` source files using XeLaTeX. The template (`yaac-a
 ### Linux (Ubuntu/Debian)
 
 ```bash
-sudo apt install texlive-xetex texlive-fonts-extra texlive-latex-extra
+sudo apt install tectonic poppler-utils
 ```
 
-Or full distribution (larger but avoids missing package errors):
+Or install a full TeX distribution for LuaLaTeX fallback (larger but avoids missing package errors):
 ```bash
 sudo apt install texlive-full
 ```
@@ -20,17 +20,17 @@ sudo apt install texlive-full
 ### macOS
 
 ```bash
-brew install --cask mactex
+brew install tectonic poppler
 ```
 
-Or minimal: install [BasicTeX](https://www.tug.org/mactex/morepackages.html) + required packages:
+Or install MacTeX for LuaLaTeX fallback:
 ```bash
-sudo tlmgr install fontawesome xetex collection-fontsrecommended
+brew install --cask mactex
 ```
 
 ### Windows
 
-Install [MiKTeX](https://miktex.org/download) or [TeX Live](https://www.tug.org/texlive/). Then use the MiKTeX package manager to install missing packages on first compile.
+Install [Tectonic](https://tectonic-typesetting.github.io/) or [TeX Live](https://www.tug.org/texlive/). If using TeX Live, use LuaLaTeX and install missing packages on first compile.
 
 ---
 
@@ -40,14 +40,15 @@ After Claude generates your LaTeX files into `people/{your-name}/latex/`:
 
 ```bash
 cd people/{your-name}/latex
-xelatex cv.tex
+tectonic cv.tex
 ```
 
 Output: `cv.pdf` in the same directory.
 
-**If compilation fails on first run**, it usually needs a second pass:
+Fallback where LuaLaTeX is installed:
+
 ```bash
-xelatex cv.tex && xelatex cv.tex
+lualatex -interaction=nonstopmode cv.tex
 ```
 
 ---
@@ -116,5 +117,5 @@ Photo: place a photo file (jpg/png) in the latex directory, reference as `\photo
 
 If you want to edit the LaTeX directly (rather than regenerating from master-profile.yaml):
 1. Edit the section files (`section_experience.tex`, etc.)
-2. Re-run `xelatex cv.tex`
+2. Re-run `tectonic cv.tex`, or `lualatex -interaction=nonstopmode cv.tex` if using LuaLaTeX
 3. The edits won't be tracked in master-profile.yaml — document them in `audit-log.yaml` notes if important

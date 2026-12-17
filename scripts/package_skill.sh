@@ -86,6 +86,7 @@ The agent will check for:
 - Node.js and npm
 - markitdown
 - tectonic or lualatex
+- Python 3 with PyMuPDF and pypdf for extraction checks. Use `uv run --with pymupdf --with pypdf python scripts/check_pdf_text.py --help` or install both packages in a virtual environment.
 - Poppler tools: pdftoppm and pdftotext
 
 If installation fails because of permissions, network, or package manager errors, the agent should stop and tell you what failed.
@@ -97,7 +98,8 @@ If installation fails because of permissions, network, or package manager errors
 3. Extract facts into `master-profile.yaml`.
 4. Audit experience with STAR questions.
 5. Generate a targeted CV only after completeness checks pass.
-6. Visually inspect the final PDF or DOCX before treating it as done.
+6. Run the three PDF extraction checks in SKILL.md and compare the results with the intended text.
+7. Visually inspect the final PDF or DOCX before treating it as done.
 INSTALL
 
 ARCHIVE="${OUT_DIR}/${SKILL_NAME}-${VERSION_TAG}.zip"

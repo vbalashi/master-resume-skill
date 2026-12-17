@@ -76,6 +76,7 @@ Required:
 - `docx` npm package for optional Word export
 - `markitdown` for parsing source resumes when files exist
 - `tectonic` or `lualatex` for PDF generation
+- Python 3 with PyMuPDF and pypdf for extraction checks. Use `uv run --with pymupdf --with pypdf python scripts/check_pdf_text.py --help` or install both packages in a virtual environment.
 - `pdftoppm` and `pdftotext` from Poppler for visual and text QA
 
 If installation fails, stop and report the exact blocker. Do not continue with partial generation after permission, network, package-manager, or filesystem errors. If the error appears to be missing rights, tell the user which command failed and that elevated permissions or a manual install is needed.
@@ -138,6 +139,14 @@ Generate from `people/{person}/master-profile.yaml`.
 
 Prefer PDF when the workspace has a LaTeX template. Use DOCX only when the user asks for Word output or a portal requires it.
 
+### CV layout defaults
+
+Follow explicit applicant and workspace instructions first. Preserve established person-specific templates when required. For senior and advisory applications show scope, decisions, collaboration and outcomes with precise ownership.
+
+- Use a single-column LaTeX layout, preferably one A4 page if legible, with Source Sans Pro, dark body text and a restrained, high-contrast accent suited to the employer. Default to no photo or decorative icons.
+- Use ordinary section names without letter spacing. Keep contacts in the body as selectable text and each employer, title and date range adjacent in reading order. Avoid layout tables and isolated date columns. Keep hyphenated keywords together where practical.
+- Preserve real Unicode word spaces. In XeTeX, a discretionary space glyph can fix joined words. Resolve the space glyph by font name or mapping before use. Never assume a fixed glyph index across fonts. Test tagged PDF when supported by the toolchain. Check actual extraction regardless of tagging.
+
 For targeted applications, create or update:
 
 ```text
@@ -178,7 +187,9 @@ For PDF:
 2. Render every page to PNG with `pdftoppm`.
 3. Inspect each rendered page image.
 4. Check that sections do not overlap, text does not run off the page, bullets wrap cleanly, and page count is expected.
-5. Extract text with `pdftotext` and verify target keywords are present.
+5. For each final PDF run the local three-engine extraction check from the skill folder. Install Poppler and use `uv run --with pymupdf --with pypdf python scripts/check_pdf_text.py FILE.pdf CHECKS.txt --reference EXPECTED.txt`. Plain Python works with the dependencies installed. Keep personal fixtures in the private application workspace.
+6. Derive CHECKS.txt from approved source text, one phrase per line in reading order. Include full name, displayed contacts, headings, each employer/title/date group together, key terms, education and languages as applicable. EXPECTED.txt is the complete visible plain text in intended order, without TeX syntax. If unavailable, omit --reference for cross-engine comparison and manually compare against the authoring source.
+7. Require Poppler, MuPDF and pypdf to preserve phrases and normalized word order. Investigate missing spaces, broken headings, dates, stray icons, ligatures and punctuation. Check visible links and their destinations separately. Fix the source and rerun after changes. Report any unresolved discrepancies or unavailable tools. Never infer ATS acceptance or a hiring score from these tests.
 
 For DOCX:
 1. Generate the DOCX.

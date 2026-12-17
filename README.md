@@ -29,7 +29,7 @@ The agent will create the personal folder structure, extract your experience, in
 | Output | Location | What it is |
 |---|---|---|
 | `master-profile.yaml` | `people/{you}/` | Complete career truth document — all experience, STAR details, ratings |
-| LaTeX CV | `people/{you}/latex/` | Clean PDF CV, compile with `xelatex cv.tex` |
+| LaTeX CV | `people/{you}/latex/` | Clean PDF CV, compile with `tectonic cv.tex` or LuaLaTeX fallback |
 | LinkedIn text | `people/{you}/linkedin/linkedin-content.md` | Headline, About, experience bullets, skills list |
 | Career recommendations | `people/{you}/RECOMMENDATIONS.md` | Role fit analysis, target companies, what to avoid |
 
@@ -42,7 +42,8 @@ The agent will create the personal folder structure, extract your experience, in
 - `markitdown` — parses your CV files: `pip install markitdown`
 
 **For PDF compilation:**
-- TeX Live (Linux/Mac): `sudo apt install texlive-full` or `brew install --cask mactex`
+- `tectonic` preferred, or TeX Live/MacTeX with LuaLaTeX as fallback
+- Python 3 with PyMuPDF and pypdf for extraction checks. Use `uv run --with pymupdf --with pypdf python scripts/check_pdf_text.py --help` or install both packages in a virtual environment.
 - See [latex/BUILD.md](latex/BUILD.md) for detailed build instructions
 
 ---

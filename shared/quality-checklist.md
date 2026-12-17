@@ -121,3 +121,5 @@ Before declaring the CV "done", answer these questions:
 3. Is every skill listed something the person can discuss in an interview?
 4. Does the seniority level match the actual scope of work, not just the job title they were given?
 5. Are the most valuable contributions (from career_identity.natural_strengths) visible on the CV?
+
+- [ ] Run the master-resume skill’s `scripts/check_pdf_text.py` with Poppler, MuPDF and pypdf. Verify contacts, headings, employer/title/date groups, relevant keywords and reading order against the source. Fix discrepancies and repeat visual and text QA.
